@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: autotrade
+    env: node
+    branch: ziad-deploy-config
+    region: oregon
+    plan: starter
+    root: .
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: MONGO_URI
+      - key: SESSION_SECRET
+      - key: JWT_SECRET
+      - key: ADMIN_USERNAME
+      - key: ADMIN_PASSWORD
